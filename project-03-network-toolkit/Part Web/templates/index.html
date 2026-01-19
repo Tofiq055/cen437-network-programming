@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Multiplayer Tic-Tac-Toe (Web)</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/socket.io/4.0.1/socket.io.js"></script>
+</head>
+
+<body>
+    <div class="container">
+        <!-- SOL TARAF: OYUN ALANI -->
+        <div class="game-area">
+            <h1>Tic-Tac-Toe Web</h1>
+
+            <div id="login-screen">
+                <input type="text" id="username" placeholder="Isminiz">
+                <div id="actions">
+                    <button onclick="createGame()" class="btn-primary">Yeni Oyun Olustur</button>
+                    <span style="margin: 0 10px;">veya</span>
+                    <input type="text" id="room-code" placeholder="Oda Kodu" style="width: 100px;">
+                    <button onclick="joinGame()" class="btn-secondary">Koda Katil</button>
+                </div>
+                <div id="invite-area"
+                    style="display:none; margin-top: 15px; background: #2c3e50; padding: 10px; border-radius: 5px;">
+                    <p style="margin: 0; font-size: 0.9em;">Arkadasini davet et:</p>
+                    <div
+                        style="display: flex; align-items: center; justify-content: center; gap: 5px; margin-top: 5px;">
+                        <input type="text" id="invite-link" readonly
+                            style="width: 200px; font-size: 0.8em; color: black;">
+                        <button onclick="copyLink()" style="padding: 5px 10px; font-size: 0.8em;">Kopyala</button>
+                    </div>
+                    <p style="font-size: 0.8em; color: #f1c40f; margin-top: 5px;">Rakip bekleniyor...</p>
+                </div>
+            </div>
+
+            <div id="game-screen" style="display:none;">
+                <div id="score-board">
+                    <span style="color:#e74c3c">X: <span id="score-x">0</span></span>
+                    &nbsp;|&nbsp;
+                    <span style="color:#3498db">O: <span id="score-o">0</span></span>
+                </div>
+
+                <div id="status">Baglaniyor...</div>
+                <div id="players-info"></div>
+
+                <div class="board">
+                    <div class="cell" onclick="makeMove(0)" id="cell-0"></div>
+                    <div class="cell" onclick="makeMove(1)" id="cell-1"></div>
+                    <div class="cell" onclick="makeMove(2)" id="cell-2"></div>
+                    <div class="cell" onclick="makeMove(3)" id="cell-3"></div>
+                    <div class="cell" onclick="makeMove(4)" id="cell-4"></div>
+                    <div class="cell" onclick="makeMove(5)" id="cell-5"></div>
+                    <div class="cell" onclick="makeMove(6)" id="cell-6"></div>
+                    <div class="cell" onclick="makeMove(7)" id="cell-7"></div>
+                    <div class="cell" onclick="makeMove(8)" id="cell-8"></div>
+                </div>
+
+                <button id="restart-btn" onclick="requestRestart()" style="display:none;">Yeniden Oyna</button>
+                <div id="logs"></div>
+            </div>
+        </div>
+
+        <!-- SAG TARAF: CHAT ALANI (Sadece oyuna girince gorunsun) -->
+        <div class="chat-area" id="chat-sidebar" style="display:none;">
+            <div class="chat-header">Sohbet</div>
+            <div id="chat-messages" class="chat-messages">
+                <div style="color: #bdc3c7; font-size: 0.8em; text-align: center;">Sohbete basla!</div>
+            </div>
+            <div class="chat-input-area">
+                <div class="emoji-row">
+                    <button class="emoji-btn" onclick="sendEmoji('👍')">👍</button>
+                    <button class="emoji-btn" onclick="sendEmoji('😂')">😂</button>
+                    <button class="emoji-btn" onclick="sendEmoji('😡')">😡</button>
+                    <button class="emoji-btn" onclick="sendEmoji('👏')">👏</button>
+                    <button class="emoji-btn" onclick="sendEmoji('🤔')">🤔</button>
+                </div>
+                <div class="chat-input-row">
+                    <input type="text" id="chat-input" placeholder="Mesaj yaz..." onkeypress="checkEnter(event)">
+                    <button class="btn-send" onclick="sendMessage()">Gonder</button>
+                </div>
+            </div>
+        </div>
+
+    </div>
+    <script src="{{ url_for('static', filename='game.js') }}"></script>
+</body>
+
+</html>
